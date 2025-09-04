@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            background-color: rgb(151, 10, 207);
+        }
+        div{
+            margin-top: 10%;
+            width: 30%;
+            background-color: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+        }
+        input{
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            background-color: rgb(232, 175, 255);
+            margin: 10px;
+            width: 95%;
+        }
+        h2{
+            margin-left: 37%;
+        }
+        button{
+            background-color: rgb(151, 10, 207);
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            width: 90%;
+            margin: 15px;
+            color: white;
+        }
+        a{
+            text-decoration: none;
+            margin-left: 43%;
+        }
+    </style>
+</head>
+<body>
+    <div class="cart">
+        <h2>Sign Up</h2>
+        <form>
+            <input type="text" placeholder="Enter your username" id="username">
+            <input type="email" placeholder="Enter your email" id="email">
+            <input type="password" placeholder="Enter your password" id="password">
+            <input type="password" placeholder="Enter your password again" id="passwordControl">
+            <button type="submit">Sign Up</button>
+            <a href="Task 32 Arif Log in.html">Login</a>
+        </form>
+    </div>
+
+    <script>
+        const username = document.querySelector("#username")
+        const email = document.querySelector("#email")
+        const password = document.querySelector("#password")
+        const passwordControl = document.querySelector("#passwordControl")
+        const button = document.querySelector("button")
+
+        let users = JSON.parse(localStorage.getItem("users")) || []
+
+        button.addEventListener("click", function (e) {
+            e.preventDefault()
+
+            const usernameValue = username.value.trim()
+            const emailValue = email.value.trim()
+            const passwordValue = password.value
+            const passwordControlValue = passwordControl.value
+            const passwordValueLength = passwordValue.length
+
+            if (!usernameValue || !emailValue || !passwordValue || !passwordControlValue) {
+                alert("Zəhmət olmasa bütün formu doldurun.")
+                return
+            }
+
+            if (passwordValueLength < 6) {
+                alert("Şifrə 6 simvola bərabər və ya böyük olmalıdır!")
+                return
+            }
+
+            if (passwordValue !== passwordControlValue) {
+                alert("Şifrələr eyni deyil!")
+                return
+            }
+
+            const control = users.find(user => user.username === usernameValue)
+
+            if (control) {
+                alert("Bu istifadəçi adı artıq mövcuddur!")
+                return
+            }
+
+            const newUser = {
+                username: usernameValue,
+                password: passwordValue
+            }
+
+            users.push(newUser)
+
+            localStorage.setItem("users", JSON.stringify(users))
+
+            alert("Qeydiyyat uğurla tamamlandı!")
+
+            window.location.href = 'Task 32 Arif Log in.html'
+        })
+    </script>
+    
+</body>
+</html>
